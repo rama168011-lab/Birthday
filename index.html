@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Small Surprise Quiz</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#fff3f7;
+padding:40px;
+}
+
+#box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+max-width:500px;
+margin:auto;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:#ff4d88;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+width:80%;
+margin-top:10px;
+}
+</style>
+
+<script>
+
+let questions = [
+
+"1. What was your first reaction when you saw the gift? 🎁",
+"2. Did you like the lights? ✨",
+"3. Which photo will you hang first? 📸",
+"4. Do you like small surprises? 🙂",
+"5. Are you smiling right now? 😊",
+"6. Which color lights do you like most? 🌈",
+"7. Do photos remind you of memories? 💭",
+"8. Did this surprise make your day better? 🌸",
+"9. If you rate this gift (1-10) what would you give? ⭐",
+"10. Which emoji describes your mood now? 😄",
+"11. Do you like decorating your room? 🏠",
+"12. What caption would you give this gift? ✍️",
+"13. Are fairy lights beautiful? ✨",
+"14. What is your favorite memory? 💫",
+"15. Did this surprise feel unexpected? 🎉",
+"16. Do small things make you happy? 🌼",
+"17. What is your favorite color? 🎨",
+"18. What makes you smile the most? 🙂",
+"19. Are you enjoying this quiz? 😄",
+"20. Last question… will you send me a smile? 😊"
+
+];
+
+let answers=[];
+let q=0;
+
+function nextQuestion(){
+
+let ans=document.getElementById("answer").value;
+
+if(ans!=""){
+answers.push(ans);
+document.getElementById("answer").value="";
+q++;
+}
+
+if(q<questions.length){
+document.getElementById("question").innerText=questions[q];
+}
+
+else{
+
+document.getElementById("box").innerHTML=
+
+"<h2>🎉 You finished the quiz 🎉</h2>\
+<img src='https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif' width='200'><br><br>\
+<p>If you reached here… this small surprise was just to make you smile 🙂</p>\
+<p>Now send me one smile 😊</p>";
+
+console.log(answers);
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div id="box">
+
+<h2 id="question">1. What was your first reaction when you saw the gift? 🎁</h2>
+
+<input type="text" id="answer" placeholder="Type your answer">
+
+<br><br>
+
+<button onclick="nextQuestion()">Next</button>
+
+</div>
+
+</body>
+
+</html>
